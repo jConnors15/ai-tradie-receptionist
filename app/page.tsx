@@ -1,4 +1,37 @@
-const testimonials = [
+import Image from 'next/image';
+
+interface Testimonial {
+  quote: string;
+  author: string;
+  role: string;
+}
+
+interface PainPoint {
+  icon?: string;
+  image?: string;
+  title: string;
+  body: string;
+}
+
+interface Step {
+  num: string;
+  title: string;
+  body: string;
+}
+
+interface UseCase {
+  icon: string;
+  title: string;
+  bullets: string[];
+  perfectFor: string;
+}
+
+interface LeadSummaryItem {
+  key: string;
+  val: string;
+}
+
+const testimonials: Testimonial[] = [
   {
     quote:
       'We were losing at least 3–4 jobs a week to missed calls. The AI picks up every single one and sends me a summary. I booked two extra jobs in the first week.',
@@ -19,50 +52,50 @@ const testimonials = [
   },
 ];
 
-const painPoints = [
+const painPoints: PainPoint[] = [
   {
-    icon: '🔧',
+    image: '/hero-call.png',
     title: "You're on the tools, not on the phone",
     body: "You can't stop mid-job to answer every new enquiry — so you don't, and the lead disappears.",
   },
   {
-    icon: '📵',
+    image: '/hero-hang-up.png',
     title: 'Voicemail kills the deal',
-    body: "Most callers hang up the moment they hear a voicemail greeting. You'll never know they called.",
+    body: "Most callers hang up the moment they hear a voicemail greeting. You'll never know why they called, cause your competitor gets the job.",
   },
   {
-    icon: '💸',
+    image: '/hero-lockscreen-new.png',
     title: 'Every unanswered ad lead costs you money',
     body: "If you're running Google or Meta ads, each missed call is direct cash thrown out the window.",
   },
 ];
 
-const steps = [
+const steps: Step[] = [
   {
     num: '1',
     title: 'Call comes in',
-    body: 'Your AI receptionist picks up every inbound or missed call — including after hours and weekends — in under 60 seconds.',
+    body: 'Your AI receptionist picks up every inbound or missed call (customisable) — including after hours and weekends',
   },
   {
     num: '2',
     title: 'Lead is qualified',
-    body: 'It asks the right questions: name, suburb, job type, urgency. Emergency jobs get flagged immediately.',
+    body: 'It asks the right questions (customisable): name, suburb, job type, urgency. Emergency jobs get flagged immediately.',
   },
   {
     num: '3',
-    title: 'You get the summary',
-    body: 'A clean lead summary lands in your SMS, email, or CRM straight away. No vague voicemails. Just usable info.',
+    title: 'You get the job',
+    body: 'Get the info by text, email or connect it to your CRM or system. You can even get the call forwarded to you immediately!',
   },
 ];
 
-const useCases = [
+const useCases: UseCase[] = [
   {
     icon: '📞',
     title: 'Inbound call handling',
     bullets: [
-      'Answers every call in under 60 seconds',
-      'Handles common questions about availability and pricing',
-      'Books callback windows or appointment requests on the spot',
+      'Choose between every call, only missed calls or only when you\'re busy',
+      'Connect it to your schedule to easily book appointments or answer questions about availability',
+      'Never rude, never sick — always professional',
     ],
     perfectFor: 'Plumbers, Electricians, HVAC, Locksmiths, Roofers',
   },
@@ -74,7 +107,7 @@ const useCases = [
       'Flags true emergencies so you can decide to respond',
       'Queues non-urgent jobs for your morning follow-up',
     ],
-    perfectFor: "Any tradie who doesn't employ a receptionist",
+    perfectFor: "Anyone who doesn't want to be woken up at 2am",
   },
   {
     icon: '🎯',
@@ -84,21 +117,21 @@ const useCases = [
       'Collects all the info you need before you call back',
       'Sends detailed notes directly to your CRM or inbox',
     ],
-    perfectFor: 'Owner-operators busy on-site all day',
+    perfectFor: 'Owner-operators who are on the tools',
   },
   {
     icon: '📆',
-    title: 'Appointment confirmation',
+    title: 'Appointment bookings',
     bullets: [
-      'Calls to confirm jobs the day before — reducing no-shows by up to 50%',
+      'Knows your availability and schedules appointments automatically',
       'Reschedules automatically if the customer can\'t make it',
       'Keeps your calendar full and your drive time planned',
     ],
-    perfectFor: 'HVAC service runs, electrical installs, scheduled maintenance',
+    perfectFor: 'Solo operators and small teams',
   },
 ];
 
-const leadSummary = [
+const leadSummary: LeadSummaryItem[] = [
   { key: 'Name', val: 'Sarah M.' },
   { key: 'Phone', val: '04XX XXX XXX' },
   { key: 'Suburb', val: 'Coburg, VIC' },
@@ -125,7 +158,7 @@ export default function Home() {
             <div className="eyebrow">AI Receptionist for Tradies</div>
             <h1>Every missed call is a job going to someone else.</h1>
             <p className="hero-sub">
-              Our AI receptionist answers every call in under 60 seconds — qualifies the lead, flags urgent jobs,
+              Our AI receptionist never lets a call go unanswered — qualifies the lead, flags urgent jobs,
               and sends you a clear summary before you&apos;ve put your tools down.
             </p>
             <a href="#demo" className="btn-primary">Hear the AI in Action →</a>
@@ -134,7 +167,7 @@ export default function Home() {
         </section>
 
         {/* SOCIAL PROOF */}
-        <section className="section">
+        {/* <section className="section">
           <div className="container">
             <p className="proof-label">What tradies are saying</p>
             <div className="proof-grid">
@@ -148,7 +181,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* PROBLEM */}
         <section className="section">
@@ -161,7 +194,13 @@ export default function Home() {
             <div className="pain-grid">
               {painPoints.map((p) => (
                 <div className="card pain-card" key={p.title}>
-                  <div className="pain-icon">{p.icon}</div>
+                  {p.image ? (
+                    <div className="pain-image">
+                      <Image src={p.image} alt={p.title} width={400} height={300} style={{ width: '100%', height: 'auto', borderRadius: '8px' }} />
+                    </div>
+                  ) : (
+                    <div className="pain-icon">{p.icon}</div>
+                  )}
                   <h3>{p.title}</h3>
                   <p>{p.body}</p>
                 </div>
@@ -174,10 +213,9 @@ export default function Home() {
         <section className="section" id="how-it-works">
           <div className="container">
             <div className="section-label">How it works</div>
-            <h2>Set it up once. Let it run 24/7.</h2>
+            <h2>Done for you. No experience required.</h2>
             <p className="section-sub">
-              No app to manage. No scripts to maintain. Your AI receptionist just handles calls the way you&apos;d want
-              a great employee to.
+              No apps. No code. Just more bookings and more revenue at a fraction of the cost of a full-time receptionist!
             </p>
             <div className="steps">
               {steps.map((s) => (
@@ -205,9 +243,9 @@ export default function Home() {
         <section className="section">
           <div className="container">
             <div className="section-label">Where it works</div>
-            <h2>Built for how tradies actually operate.</h2>
+            <h2>Built for tradies. Customised for your business.</h2>
             <p className="section-sub">
-              Whether you&apos;re solo or running a team, these are the situations where tradies are already using it.
+              Whether you&apos;re solo or running a team, we design it specifically to answer your customers&apos; questions.
             </p>
             <div className="use-grid">
               {useCases.map((u) => (
@@ -229,13 +267,16 @@ export default function Home() {
         <section className="section final-cta" id="demo">
           <div className="container">
             <div className="section-label">Ready to stop losing jobs?</div>
-            <h2>Hear what your callers will hear — in 60 seconds.</h2>
+            <h2>Hear what your callers will hear.</h2>
             <p>
-              We&apos;ll set up a live demo around your trade, your call types, and exactly how you want leads handled.
+              Call the number and tell our receptionist you want to speak to either a plumber or electrician.
             </p>
-            <a href="mailto:hello@example.com?subject=AI%20Receptionist%20Demo" className="btn-primary">
-              Book a Free Demo →
-            </a>
+            <div style={{ textAlign: 'center' }}>
+              <a href="tel:+61400000000" className="btn-primary">
+                +61 400 000 000
+              </a>
+              <p className="call-subtitle">Click to call</p>
+            </div>
             <p className="risk">No lock-in. No setup fee for the demo. Just a 20-minute conversation.</p>
           </div>
         </section>
