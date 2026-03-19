@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every Missed Call Is a Job Gone | AI Receptionist for Tradies</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111827;
+      --card: #1a2333;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: #1e2d42;
+      --max: 1000px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ── NAV ── */
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+    .nav-cta:hover { background: var(--accent-dark); color: white; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 88px 0 72px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 22px;
+      max-width: 16ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
+    }
+    .btn-hero {
+      display: inline-block;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 17px 34px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    .btn-hero:hover { background: var(--accent-dark); color: white; }
+    .hero-trust {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .proof {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .proof-label {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 36px;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .proof-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .proof-quote {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .proof-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .proof-role {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stars {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* ── PROBLEM ── */
+    .problem {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+    }
+    .pain-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+    .pain-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .pain-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .how .section-sub { margin-bottom: 48px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(16.66% + 12px);
+      right: calc(16.66% + 12px);
+      height: 1px;
+      background: var(--border);
+    }
+    .step {
+      padding: 0 20px;
+      text-align: center;
+    }
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .lead-example {
+      margin-top: 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .lead-example-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .lead-row {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .lead-row:last-child { border-bottom: none; }
+    .lead-key { color: var(--muted); min-width: 110px; }
+    .lead-val { color: var(--text); font-weight: 600; }
+    .lead-footer {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── USE CASES ── */
+    .usecases {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .usecases .section-sub { margin-bottom: 40px; }
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .use-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .use-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .use-bullets {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+    .use-bullets li {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+    .use-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .perfect-for {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .perfect-for span {
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .final-cta h2 {
+      max-width: 20ch;
+      margin: 0 auto 16px;
+    }
+    .final-cta p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+    .risk {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      .proof-grid,
+      .pain-grid,
+      .steps,
+      .use-grid { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .hero { padding: 60px 0 52px; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-logo">Tradie<span>AI</span></div>
+      <a href="#demo" class="nav-cta">Book a Demo</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">AI Receptionist for Tradies</div>
+      <h1>Every missed call is a job going to someone else.</h1>
+      <p class="hero-sub">
+        Our AI receptionist answers every call in under 60 seconds — qualifies the lead, flags urgent jobs, and sends you a clear summary before you've put your tools down.
+      </p>
+      <a href="#demo" class="btn-hero">Hear the AI in Action →</a>
+      <p class="hero-trust">Built for plumbers, electricians, HVAC, and trade businesses across Australia.</p>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="proof">
+    <div class="container">
+      <div class="proof-label">What tradies are saying</div>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="stars">★★★★★</div>
+          <p class="proof-quote">"We were losing at least 3–4 jobs a week to missed calls. The AI picks up every single one and sends me a summary. I booked two extra jobs in the first week."</p>
+          <div class="proof-author">— Mark T.</div>
+          <div class="proof-role">Owner, MR Plumbing</div>
+        </div>
+        <div class="proof-card">
+          <div class="stars">★★★★★</div>
+          <p class="proof-quote">"I'm on a roof all day. I can't answer the phone. Now I check my summaries at lunch and I've already got the name, suburb, and job type. It's made quoting so much faster."</p>
+          <div class="proof-author">— Dan S.</div>
+          <div class="proof-role">Owner, SkyLine Electrical</div>
+        </div>
+        <div class="proof-card">
+          <div class="stars">★★★★★</div>
+          <p class="proof-quote">"The biggest complaint in trades is not calling back. Now every lead gets a call back in under a minute, even at 10pm. Our conversion rate has gone up noticeably."</p>
+          <div class="proof-author">— Kyle R.</div>
+          <div class="proof-role">Director, CoolBreeze HVAC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="section-label">The problem</div>
+      <h2>You're losing jobs you don't even know about.</h2>
+      <p class="section-sub">Most callers won't leave a voicemail. They won't call back. They'll just ring the next tradie on the list.</p>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-icon">🔧</div>
+          <h3>You're on the tools, not on the phone</h3>
+          <p>You can't stop mid-job to answer every new enquiry — so you don't, and the lead disappears.</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">📵</div>
+          <h3>Voicemail kills the deal</h3>
+          <p>Most callers hang up the moment they hear a voicemail greeting. You'll never know they called.</p>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">💸</div>
+          <h3>Every unanswered ad lead costs you money</h3>
+          <p>If you're running Google or Meta ads, each missed call is direct cash thrown out the window.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how-it-works">
+    <div class="container">
+      <div class="section-label">How it works</div>
+      <h2>Set it up once. Let it run 24/7.</h2>
+      <p class="section-sub">No app to manage. No scripts to maintain. Your AI receptionist just handles calls the way you'd want a great employee to.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Call comes in</h3>
+          <p>Your AI receptionist picks up every inbound or missed call — including after hours and weekends — in under 60 seconds.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Lead is qualified</h3>
+          <p>It asks the right questions: name, suburb, job type, urgency. Emergency jobs get flagged immediately.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>You get the summary</h3>
+          <p>A clean lead summary lands in your SMS, email, or CRM straight away. No vague voicemails. Just usable info.</p>
+        </div>
+      </div>
+
+      <div class="lead-example">
+        <div class="lead-example-label">Example lead summary</div>
+        <div class="lead-row"><span class="lead-key">Name</span><span class="lead-val">Sarah M.</span></div>
+        <div class="lead-row"><span class="lead-key">Phone</span><span class="lead-val">04XX XXX XXX</span></div>
+        <div class="lead-row"><span class="lead-key">Suburb</span><span class="lead-val">Coburg, VIC</span></div>
+        <div class="lead-row"><span class="lead-key">Job type</span><span class="lead-val">Hot water system leaking</span></div>
+        <div class="lead-row"><span class="lead-key">Urgency</span><span class="lead-val">Same day — water on the floor</span></div>
+        <div class="lead-row"><span class="lead-key">Callback</span><span class="lead-val">ASAP</span></div>
+        <p class="lead-footer">Clear, instant, usable. Ready to quote before you've even called back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="usecases">
+    <div class="container">
+      <div class="section-label">Where it works</div>
+      <h2>Built for how tradies actually operate.</h2>
+      <p class="section-sub">Whether you're solo or running a team, these are the situations where tradies are already using it.</p>
+      <div class="use-grid">
+        <div class="use-card">
+          <h3>📞 Inbound call handling</h3>
+          <ul class="use-bullets">
+            <li>Answers every call in under 60 seconds</li>
+            <li>Handles common questions about availability and pricing</li>
+            <li>Books callback windows or appointment requests on the spot</li>
+          </ul>
+          <div class="perfect-for">Perfect for: <span>Plumbers, Electricians, HVAC, Locksmiths, Roofers</span></div>
+        </div>
+        <div class="use-card">
+          <h3>🌙 After-hours & overflow</h3>
+          <ul class="use-bullets">
+            <li>Never sends a caller to voicemail again — even at 11pm</li>
+            <li>Flags true emergencies so you can decide to respond</li>
+            <li>Queues non-urgent jobs for your morning follow-up</li>
+          </ul>
+          <div class="perfect-for">Perfect for: <span>Any tradie who doesn't employ a receptionist</span></div>
+        </div>
+        <div class="use-card">
+          <h3>🎯 Lead qualification</h3>
+          <ul class="use-bullets">
+            <li>Filters out time-wasters and tyre-kickers automatically</li>
+            <li>Collects all the info you need before you call back</li>
+            <li>Sends detailed notes directly to your CRM or inbox</li>
+          </ul>
+          <div class="perfect-for">Perfect for: <span>Owner-operators busy on-site all day</span></div>
+        </div>
+        <div class="use-card">
+          <h3>📆 Appointment confirmation</h3>
+          <ul class="use-bullets">
+            <li>Calls to confirm jobs the day before — reducing no-shows by up to 50%</li>
+            <li>Reschedules automatically if the customer can't make it</li>
+            <li>Keeps your calendar full and your drive time planned</li>
+          </ul>
+          <div class="perfect-for">Perfect for: <span>HVAC service runs, electrical installs, scheduled maintenance</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="demo">
+    <div class="container">
+      <div class="section-label">Ready to stop losing jobs?</div>
+      <h2>Hear what your callers will hear — in 60 seconds.</h2>
+      <p>We'll set up a live demo around your trade, your call types, and exactly how you want leads handled.</p>
+      <a href="mailto:hello@example.com?subject=AI%20Receptionist%20Demo" class="btn-hero">Book a Free Demo →</a>
+      <p class="risk">No lock-in. No setup fee for the demo. Just a 20-minute conversation.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2025 TradieAI · <a href="mailto:hello@example.com">hello@example.com</a> · <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
