@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  experimental: {
+    turbo: {
+      root: '/Users/jesseconnors/Documents/ai-tradie-receptionist',
+    },
+  },
 };
 
 export default nextConfig;

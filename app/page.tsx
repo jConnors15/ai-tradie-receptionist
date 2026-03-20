@@ -134,9 +134,9 @@ const useCases: UseCase[] = [
 const leadSummary: LeadSummaryItem[] = [
   { key: 'Name', val: 'Sarah M.' },
   { key: 'Phone', val: '04XX XXX XXX' },
-  { key: 'Suburb', val: 'Coburg, VIC' },
-  { key: 'Job type', val: 'Hot water system leaking' },
-  { key: 'Urgency', val: 'Same day — water on the floor' },
+  { key: 'Suburb', val: 'Southport, QLD' },
+  { key: 'Job', val: 'Hot water system stopped working' },
+  { key: 'Urgency', val: 'High' },
   { key: 'Callback', val: 'ASAP' },
 ];
 
@@ -147,7 +147,7 @@ export default function Home() {
       <nav>
         <div className="container nav-inner">
           <div className="nav-logo">Tradie<span>AI</span></div>
-          <a href="#demo" className="btn-nav">Book a Demo</a>
+          <a href="#demo" className="btn-nav">Try It Now</a>
         </div>
       </nav>
 
